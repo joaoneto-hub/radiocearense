@@ -27,9 +27,8 @@ function App() {
     if (form.current) {
       setLoading(true);
       emailjs
-        .sendForm("service_km0ta0u", "template_0e0zj2v", form.current, {
+        .sendForm("service_472pmu4", "template_0e0zj2v", form.current, {
           publicKey: "7cLGIQlY_Xn3BK4qt",
-          ...formData,
         })
         .then(
           () => {
@@ -41,7 +40,10 @@ function App() {
             setLoading(false);
           },
           (error) => {
-            toast.error("FAILED...", error.text);
+            console.error("EmailJS error:", error);
+            toast.error(
+              `Erro ao enviar: ${error?.text ?? error?.message ?? "desconhecido"}`
+            );
             setLoading(false);
           }
         );
